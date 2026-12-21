@@ -54,3 +54,15 @@ package selenium-demo.selenium-demo;
  5) Run:It should show PASS
 
  6) Do changes in password or username or expectedTitle: FAIL
+
+
+
+
+NOTE: MOST IMPORTANT PART:
+groupId : com.vvce.lab
+artifactId : selenium-demo
+dependencies : selenium-java // add dependency in pom.xml
+archetype : maven-archetype-quickstart / org.apache.maven.archetypes
+Create maven project
+Create src\main\java\IonCudos.java 
+Run As -> Java Application
