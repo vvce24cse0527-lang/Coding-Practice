@@ -65,3 +65,58 @@ terraform destroy     *Asks yes*
 Yes                   *Destroy complete*              ///Here that image is 0 unchecked(destroyed)
 terraform state list  *No O/P
 terraform show        *State file is empty
+
+Terraform Configuration File
+          |
+          v
+     terraform init
+          |
+          v
+    terraform plan
+          |
+          v
+    terraform apply
+          |
+          v
+  Docker Container Created
+          |
+          v
+   Access Nginx Web Server
+          |
+          v
+ Modify Configuration
+          |
+          v
+     terraform apply
+          |
+          v
+    terraform destroy
+
+
+
+Operation 1 – Create
+
+Terraform creates an Nginx Docker image resource and container.
+2 resources added
+
+Operation 2 – Modify
+
+Change the external port from 8000 to 8070 and apply the configuration.
+Infrastructure updated
+
+Operation 3 – Destroy
+
+Terraform removes the managed container and its resource from the state.
+Infrastructure destroyed
+
+
+Command	                     Purpose
+terraform -version	Check Terraform version
+terraform init	        Initialize the project
+terraform fmt	        Format configuration
+terraform validate	Validate configuration
+terraform plan	        Preview infrastructure changes
+terraform apply	        Create or update infrastructure
+terraform state list	List managed resources
+terraform show	        Display infrastructure state
+terraform destroy	Destroy managed resources
