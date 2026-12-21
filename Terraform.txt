@@ -1,0 +1,67 @@
+Requirements:Docker,Terraform,VS Code
+Steps:
+login docker, login docker desktop
+check whether if terraform is downloaded or not
+If not: Chrome->Terraform->Windows->AMD64
+After downloading: extract all file in File MAnager
+Paste in C drive delete from downloads
+Open that folder and copy the path 
+Command Prompt:cd *paste the path here*
+Ex: cd C:\terraform_1.17.2_windows_amd64
+
+terraform -version   *to check the version*
+
+Windows Search: Edit the system environment variable->Environment Variable->Path(NOTE:Under user variable for STUDENT)->Edit..->New->Paste the path->OK
+
+Create a new folder in desktop & redirect to VS Code
+Create the file in it and name it as "main.tf"
+
+main.tf:
+terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.2.0"
+    }
+  }
+}
+
+provider "docker" {
+  host = "npipe:////.//pipe//docker_engine"
+}
+
+# Step 1: Download the Nginx image
+resource "docker_image" "nginx" {
+  name         = "nginx:latest"
+  keep_locally = true
+}
+
+# Step 2: Create an Nginx container
+resource "docker_container" "webserver" {
+  name  = "terraform-nginx"
+  image = docker_image.nginx.image_id
+
+  ports {
+    internal = 80
+    external = 8090
+  }
+}
+
+
+Then open the terminal and paste all of the below:
+
+terraform init        *Terraform has been successfully initialized*
+terraform fmt         *No O/P for this*
+terraform validate    *Success!*
+terraform plan        *Plan 2 to add,0 to change,0 to destroy*
+terraform apply       *Asks Yes*
+Yes                   *Creating... Apply complete!*    ///Here you can check in docker desktop "nginx" named image is been created tag->latest
+http://localhost:8090 *Didn't write this in notes*
+terraform plan      
+terraform apply
+terraform state list
+terraform show
+terraform destroy     *Asks yes*
+Yes                   *Destroy complete*              ///Here that image is 0 unchecked(destroyed)
+terraform state list  *No O/P
+terraform show        *State file is empty
