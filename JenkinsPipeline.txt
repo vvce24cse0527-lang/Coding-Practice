@@ -1,1 +1,16 @@
-
+Requirements:GitHub,docker,jenkins
+Step 1:Create a repo in guthub->Create three file->JenkinsFile,DockerFile,app.py(Need no to do I have done it already)
+Step 2:Paste code for each
+Step 3: Configure the Jenkins Pipeline Job
+1. Log in to Jenkins at http://localhost:8080 and click New Item on the left menu.
+2. Enter the item name Jenkins-Docker-CI , select Pipeline, and click OK.
+3. Scroll down to the Pipeline section at the bottom of the configuration page.
+4. Set Definition to Pipeline script from SCM and choose Git under SCM.
+5. Paste your repository URL (e.g., https://github.com/<username>/docker-ci.git ) into
+Repository URL.
+6. Verify that Branch Specifier matches your repository branch ( */main or */master ) and Script
+Path is set to Jenkinsfile .
+7.Open CD: python --version
+           where python(copy the bin path)
+8.In github edit Jenkinsfile: In Stage 2 replace that url with above and change single / to double //
+9.Then click Build Now on the left sidebar to execute Build #1.
