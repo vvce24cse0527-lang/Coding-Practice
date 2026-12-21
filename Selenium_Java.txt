@@ -1,0 +1,56 @@
+Requirement:Eclipse IDE, Java Program, Selenium web driver,Website(IonCudos)
+
+Steps:
+1)Create maven project in eclipse: File->Project->Maven->Maven Project->Next->Next
+Filter:maven-arcyhetype-quickstart->org.apache....->Next
+Group ID:selenium-demo
+Artifact ID:selenium-demo
+->Finish
+Y->Enter
+
+2)Chrome->mvn->Search->selenium-java(2090 usages)->scroll down->4.51x->maven->copy
+
+3)Inside the folder in eclipse->pom.xml->paste the dependency
+
+4)src/main/java->selenium->right click->create class->Paste the code for IonCudos
+
+IonCudos.java:
+package selenium-demo.selenium-demo;
+	import java.time.Duration;
+	import org.openqa.selenium.By;
+	import org.openqa.selenium.WebDriver;
+	import org.openqa.selenium.chrome.ChromeDriver;
+	import org.openqa.selenium.support.ui.ExpectedConditions;
+	import org.openqa.selenium.support.ui.WebDriverWait;
+
+
+	public class IonCudos {
+	    public static void main(String[] args) throws Exception {
+	        String username = "hasnainahmed@123", password = "12122006", expectedTitle = "IONERP";
+	        WebDriver driver = new ChromeDriver();
+
+	        try {
+	            driver.manage().window().maximize();
+	            driver.get("https://vvce.ion-education.in/login");
+
+	            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+	            wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys(username);
+	            driver.findElement(By.id("password")).sendKeys(password);
+	            driver.findElement(By.xpath("//button[@type='submit' and normalize-space()='Sign In']")).click();
+
+	            Thread.sleep(3000);
+	            String actualTitle = driver.getTitle();
+	            boolean isPass = expectedTitle.equals(actualTitle);
+
+	            System.out.println("RESULT: " + (isPass ? "PASS" : "FAIL") + " (Actual Title: " + actualTitle + ")");
+	            if (!isPass) throw new AssertionError("Expected: " + expectedTitle + ", Actual: " + actualTitle);
+	        } finally {
+	            driver.quit();
+	        }
+	    }
+	}
+
+
+ 5) Run:It should show PASS
+
+ 6) Do changes in password or username or expectedTitle: FAIL
