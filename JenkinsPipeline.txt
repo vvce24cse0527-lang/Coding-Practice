@@ -1,6 +1,76 @@
 Requirements:GitHub,docker,jenkins
 Step 1:Create a repo in guthub->Create three file->JenkinsFile,DockerFile,app.py(Need no to do I have done it already)
 Step 2:Paste code for each
+
+app.py:
+from flask import Flask
+import os
+app = Flask(__name__)
+@app.route("/")
+def home():
+version = os.getenv("APP_VERSION", "v1.0")
+return f"<h1>Hello Students! Running Container Build: {version}</h1>"
+if __name__ == "__main__":
+app.run(host="0.0.0.0", port=5000)
+
+Dockerfile:
+FROM python:3.11-slim
+WORKDIR /app
+RUN pip install --no-cache-dir flask
+COPY app.py .
+EXPOSE 5000
+CMD ["python", "app.py"]
+
+Jenkinsfile:
+pipeline {
+agent any
+environment {
+REGISTRY = "localhost:5000"
+IMAGE_NAME = "student-demo-app"
+}
+stages {
+stage('1. Checkout Code') {
+steps {
+checkout scm
+}
+}
+stage('2. Application Build & Test') {
+steps {
+echo "Verifying Python syntax..."
+bat 'python -m py_compile app.py'
+}
+}
+stage('3. Build & Tag Docker Image') {
+steps {
+echo "Building image tagged with Build #${env.BUILD_NUMBER} and
+
+latest..."
+
+bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t
+
+${REGISTRY}/${IMAGE_NAME}:latest ."
+
+}
+}
+stage('4. Push Image to Registry') {
+steps {
+echo "Pushing versioned and latest tags to local registry..."
+bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
+}
+}
+}
+post {
+success {
+echo "Pipeline succeeded! Image
+
+${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the
+registry."
+}
+}
+}
+
+
 Step 3: Configure the Jenkins Pipeline Job
 1. Log in to Jenkins at http://localhost:8080 and click New Item on the left menu.
 2. Enter the item name Jenkins-Docker-CI , select Pipeline, and click OK.
